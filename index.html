@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0.0px !important;
+  --safe-bottom: 0.0px !important;
+  --safe-left: 0.0px !important;
+  --safe-right: 0.0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Rimini · Restaurant italien à Douai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style nonce="G3sc6ErcWPMCA7WGh1TZug==">
+:root{
+  --page-red:#B3261E; --page-green:#2F5D3A;
+  --page-ink:#1C1C1C; --page-grey:#5F5F5F; --page-line:#E4E1DC; --page-soft:#F5F3F0; --page-white:#FFFFFF;
+  --page-display:'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --page-body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page-white);color:var(--page-ink);font-family:var(--page-body);line-height:1.5}
+a{color:inherit}
+/* Barre de navigation */
+.nav{position:sticky;top:0;z-index:10;background:var(--page-white);border-bottom:1px solid var(--page-line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:var(--page-display);font-weight:800;font-size:1.5rem;letter-spacing:-.5px;color:var(--page-red);margin-right:auto}
+.logo span{color:var(--page-green)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font:500 .95rem var(--page-body);background:none;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;color:var(--page-grey)}
+.tabs button:hover{background:var(--page-soft);color:var(--page-ink)}
+.tabs button[aria-selected="true"]{background:var(--page-red);color:var(--page-white)}
+main{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+section.view{display:none}
+section.view.on{display:block}
+/* Accueil */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;padding:56px 0 40px;border-bottom:4px solid var(--page-ink)}
+.hero>*{min-width:0}
+.hero h1{font-family:var(--page-display);font-weight:800;font-size:clamp(2.6rem,7vw,5.6rem);line-height:.95;letter-spacing:-2px;margin:0}
+.hero h1 b{color:var(--page-red);font-weight:800}
+.hero p{font-size:1.1rem;color:var(--page-grey);margin:0 0 12px}
+.hours{font-size:.95rem;border-left:3px solid var(--page-green);padding-left:12px}
+.hours strong{display:block;color:var(--page-ink)}
+h2{font-family:var(--page-display);font-weight:700;font-size:clamp(1.6rem,3.5vw,2.3rem);letter-spacing:-.5px;margin:48px 0 6px}
+.lead{color:var(--page-grey);margin:0 0 20px}
+/* Menus midi / soir */
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--page-ink)}
+.menus>*{min-width:0}
+.menu{padding:28px}
+.menu+.menu{border-left:1px solid var(--page-ink)}
+.menu.soir{background:var(--page-ink);color:var(--page-white)}
+.menu.soir .muted{color:#BDBDBD}
+.menu h3{font-family:var(--page-display);font-size:1.5rem;margin:0 0 4px}
+.menu .when{font-size:.9rem;margin:0 0 18px}
+.formule{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid currentColor;border-color:rgba(127,127,127,.35)}
+.formule .p{font-family:var(--page-display);font-weight:700;font-size:1.25rem;white-space:nowrap}
+.muted{color:var(--page-grey);font-size:.9rem}
+/* Mise en avant pizzas */
+.pizza-feature{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;margin-top:48px;align-items:center}
+.pizza-feature>*{min-width:0}
+.dough{aspect-ratio:1;border-radius:50%;background:
+  radial-gradient(circle at 30% 35%,var(--page-green) 0 5%,transparent 5.5%),
+  radial-gradient(circle at 62% 30%,var(--page-white) 0 7%,transparent 7.5%),
+  radial-gradient(circle at 45% 62%,var(--page-white) 0 8%,transparent 8.5%),
+  radial-gradient(circle at 70% 64%,var(--page-green) 0 4.5%,transparent 5%),
+  radial-gradient(circle at 50% 50%,var(--page-red) 0 62%,#E9C78F 63% 72%,transparent 73%);
+  max-width:340px;width:100%;margin:0 auto}
+.pizza-feature h2{margin-top:0}
+.btn{display:inline-block;font:700 1rem var(--page-body);background:var(--page-green);color:var(--page-white);border:0;padding:12px 20px;border-radius:6px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#244A2E}
+/* Listes de la carte et des boissons */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 48px}
+.cols>*{min-width:0}
+.group h3{font-family:var(--page-display);font-size:1.2rem;color:var(--page-red);margin:28px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--page-ink)}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--page-line)}
+.item .n{font-weight:700}
+.item .pr{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.item .d{grid-column:1/-1;color:var(--page-grey);font-size:.92rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--page-green);border:1px solid var(--page-green);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+/* Carte : sous-navigation */
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 8px}
+.subnav a{text-decoration:none;font-weight:700;padding:8px 14px;border:1px solid var(--page-ink);border-radius:6px}
+.subnav a:hover{background:var(--page-ink);color:var(--page-white)}
+.carte-sec{scroll-margin-top:80px}
+footer{border-top:1px solid var(--page-line);padding:24px 20px;text-align:center;color:var(--page-grey);font-size:.9rem}
+@media (max-width:760px){
+  .hero,.pizza-feature,.menus{grid-template-columns:1fr}
+  .menu+.menu{border-left:0;border-top:1px solid var(--page-ink)}
+  .hero{padding-top:36px}
+}
+@media (prefers-reduced-motion:no-preference){
+  section.view.on{animation:in .35s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+.horaires{border-collapse:collapse;width:100%;font-size:.92rem;margin-bottom:8px}
+.horaires caption{text-align:left;font-weight:700;color:var(--page-ink);margin-bottom:4px}
+.horaires th,.horaires td{padding:4px 8px 4px 0;border-bottom:1px solid var(--page-line);text-align:left;white-space:nowrap}
+.horaires thead th{color:var(--page-grey);font-weight:500;font-size:.85rem}
+.horaires tbody th{font-weight:700;color:var(--page-ink)}
+.horaires td.off{color:var(--page-red);font-weight:700}
+.horaires tr.ferme{background:var(--page-soft)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <div class="logo">Le <span>Rimini</span></div>
+    <nav class="tabs" role="tablist" aria-label="Navigation">
+      <button role="tab" aria-selected="true" data-view="accueil">Accueil</button>
+      <button role="tab" aria-selected="false" data-view="carte">La carte</button>
+      <button role="tab" aria-selected="false" data-view="pizzas">Nos pizzas</button>
+      <button role="tab" aria-selected="false" data-view="boissons">Boissons</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section class="view on" id="accueil">
+  <div class="hero">
+    <div>
+      <h1>La cuisine italienne de famille, <b>au cœur de Douai.</b></h1>
+    </div>
+    <div>
+      <p>Chez Francesco, on mange généreux et à l'italienne, et certains soirs, sa guitare accompagne le repas.</p>
+      <div class="hours"><table class="horaires"><caption>Horaires d'ouverture</caption><thead><tr><th scope="col">Jour</th><th scope="col">Midi</th><th scope="col">Soir</th></tr></thead><tbody><tr><th scope="row">Lundi</th><td>11 h 45 – 14 h 30</td><td>19 h – 22 h 30</td></tr><tr class="ferme"><th scope="row">Mardi</th><td class="off">Fermé</td><td class="off">Fermé</td></tr><tr><th scope="row">Mercredi</th><td class="off">Fermé</td><td>19 h – 22 h 30</td></tr><tr><th scope="row">Jeudi</th><td>11 h 45 – 14 h 30</td><td>19 h – 22 h 30</td></tr><tr><th scope="row">Vendredi</th><td>11 h 45 – 14 h 30</td><td>19 h – 22 h 30</td></tr><tr><th scope="row">Samedi</th><td>11 h 45 – 14 h 30</td><td>19 h – 22 h 30</td></tr><tr><th scope="row">Dimanche</th><td>11 h 45 – 14 h 30</td><td>19 h – 22 h 30</td></tr></tbody></table><a href="tel:+33327881108"><strong style="display: inline;">Réserver : 03 27 88 11 08</strong></a></div>
+    </div>
+  </div>
+
+  <h2>Le midi on va vite, le soir on prend le temps</h2>
+  <p class="lead">Deux formules, deux rythmes.</p>
+  <div class="menus">
+    <div class="menu midi">
+      <h3>Menu du midi</h3>
+      <p class="when muted">Tous les midis d'ouverture</p>
+      <div class="formule"><span>Plat du jour + café</span><span class="p">14,50 €</span></div>
+      <div class="formule"><span>Entrée + plat ou plat + dessert</span><span class="p">17,90 €</span></div>
+      <div class="formule"><span>Entrée + plat + dessert</span><span class="p">21,50 €</span></div>
+      <p class="muted">Pizza du moment possible à la place du plat.</p>
+    </div>
+    <div class="menu soir">
+      <h3>Menu du soir</h3>
+      <p class="when muted">Tous les soirs d'ouverture</p>
+      <div class="formule"><span>Antipasti à partager + pizza ou pâtes + dessert</span><span class="p">29 €</span></div>
+      <div class="formule"><span>Menu dégustation, 5 temps</span><span class="p">42 €</span></div>
+      <div class="formule"><span>Accord vins, 3 verres</span><span class="p">+ 18 €</span></div>
+      <p class="muted">Menu enfant (moins de 10 ans) : 11 €.</p>
+    </div>
+  </div>
+
+  <div class="pizza-feature">
+    <div class="dough" role="img" aria-label="Illustration d'une pizza margherita"></div>
+    <div>
+      <h2>Nos pizzas, la spécialité de la maison</h2>
+      <p class="lead">Farine italienne type 0, tomates San Marzano, mozzarella fior di latte. Douze recettes, dont deux qui changent chaque mois.</p>
+      <button class="btn" data-go="pizzas">Voir nos pizzas</button>
+      <a class="btn" href="https://www.ubereats.com/fr/store/le-rimini/exKBbUCtQy6b9GYU4L9Z7g" target="_blank" rel="noopener" style="background: var(--page-ink); margin-left: 8px;">Se faire livrer (Uber Eats)</a>
+    </div>
+  </div>
+
+  <h2>Bon à savoir</h2>
+  <div class="cols">
+    <div class="group"><h3>Sur place ou à emporter</h3>
+      <div class="item"><span class="n">À emporter</span><span class="d">Commande par téléphone au 03 27 88 11 08</span></div>
+      <div class="item"><span class="n">En livraison avec Uber Eats</span><span class="d"><a href="https://www.ubereats.com/fr/store/le-rimini/exKBbUCtQy6b9GYU4L9Z7g" target="_blank" rel="noopener">Commander sur Uber Eats</a></span></div>
+      <div class="item"><span class="n">Petite terrasse aux beaux jours</span></div>
+    </div>
+    <div class="group"><h3>Paiement</h3>
+      <div class="item"><span class="n">Cartes bancaires et sans contact</span></div>
+      <div class="item"><span class="n">Titres-restaurant acceptés</span><span class="d">Chèque Déjeuner, Pluxee</span></div>
+    </div>
+    <div class="group"><h3>Venir</h3>
+      <div class="item"><span class="n">429 rue des Wetz, Douai</span><span class="d">En face du lycée de la Câtelette, parking à proximité</span></div>
+      <div class="item"><span class="n">Réservation conseillée</span><span class="d">Le midi comme le soir</span></div>
+    </div>
+  </div>
+
+  <h2>Boire un verre</h2>
+  <p class="lead">Un aperçu. La liste complète est dans l'onglet Boissons.</p>
+  <div class="cols">
+    <div class="group"><h3>Apéritifs</h3>
+      <div class="item"><span class="n">Spritz Aperol</span><span class="pr">8,50 €</span></div>
+      <div class="item"><span class="n">Negroni</span><span class="pr">10 €</span></div>
+    </div>
+    <div class="group"><h3>Vins au verre</h3>
+      <div class="item"><span class="n">Chianti Classico</span><span class="pr">7 €</span></div>
+      <div class="item"><span class="n">Prosecco</span><span class="pr">6,50 €</span></div>
+    </div>
+    <div class="group"><h3>Softs</h3>
+      <div class="item"><span class="n">Limonade maison</span><span class="pr">4,50 €</span></div>
+      <div class="item"><span class="n">San Pellegrino 50 cl</span><span class="pr">4 €</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARTE ============ -->
+<section class="view" id="carte">
+  <h2>La carte</h2>
+  <div class="subnav">
+    <a href="#c-entrees">Entrées</a><a href="#c-pates">Pâtes</a><a href="#c-pizzas" data-go="pizzas">Pizzas</a><a href="#c-plats">Plats</a><a href="#c-desserts">Desserts</a>
+  </div>
+
+  <div class="cols">
+    <div class="group carte-sec" id="c-entrees"><h3>Entrées</h3>
+      <div class="item"><span class="n">Burrata des Pouilles</span><span class="pr">12 €</span><span class="d">Tomates anciennes, basilic, huile d'olive</span></div>
+      <div class="item"><span class="n">Vitello tonnato</span><span class="pr">13 €</span><span class="d">Veau rosé, sauce thon et câpres</span></div>
+      <div class="item"><span class="n">Saint-Jacques à la tomate</span><span class="pr">14 €</span><span class="d">Noix de Saint-Jacques poêlées, sauce tomate</span></div>
+      <div class="item"><span class="n">Arancini <span class="tag">Végé</span></span><span class="pr">9 €</span><span class="d">Riz safrané, cœur de mozzarella</span></div>
+      <div class="item"><span class="n">Planche d'antipasti</span><span class="pr">18 €</span><span class="d">Charcuteries, légumes grillés, pecorino, pour 2</span></div>
+    </div>
+
+    <div class="group carte-sec" id="c-pates"><h3>Pâtes fraîches</h3>
+      <div class="item"><span class="n">Spaghetti carbonara</span><span class="pr">16 €</span><span class="d">Guanciale, jaune d'œuf, pecorino, poivre</span></div>
+      <div class="item"><span class="n">Tagliatelles au ragù</span><span class="pr">17 €</span><span class="d">Bœuf mijoté 6 h, parmesan 24 mois</span></div>
+      <div class="item"><span class="n">Rigatoni alla norma <span class="tag">Végé</span></span><span class="pr">15 €</span><span class="d">Aubergine, tomate, ricotta salata</span></div>
+      <div class="item"><span class="n">Tagliatelles aux Saint-Jacques</span><span class="pr">22 €</span><span class="d">Noix de Saint-Jacques, crème légère</span></div>
+      <div class="item"><span class="n">Linguine aux palourdes</span><span class="pr">21 €</span><span class="d">Ail, persil, vin blanc, piment doux</span></div>
+    </div>
+
+    <div class="group carte-sec" id="c-plats"><h3>Plats</h3>
+      <div class="item"><span class="n">Saltimbocca alla romana</span><span class="pr">23 €</span><span class="d">Veau, jambon de Parme, sauge, pommes rôties</span></div>
+      <div class="item"><span class="n">Pavé de bar</span><span class="pr">24 €</span><span class="d">Fenouil braisé, citron, olives taggiasche</span></div>
+      <div class="item"><span class="n">Risotto aux cèpes <span class="tag">Végé</span></span><span class="pr">20 €</span><span class="d">Carnaroli, parmesan, huile de truffe</span></div>
+    </div>
+
+    <div class="group carte-sec" id="c-desserts"><h3>Desserts</h3>
+      <div class="item"><span class="n">Tiramisu maison</span><span class="pr">8 €</span></div>
+      <div class="item"><span class="n">Panna cotta, coulis de fruits rouges</span><span class="pr">7 €</span></div>
+      <div class="item"><span class="n">Affogato</span><span class="pr">6,50 €</span><span class="d">Glace vanille, espresso chaud</span></div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top: 24px;" id="c-pizzas">Les pizzas ont leur propre page : <a href="#" data-go="pizzas">voir nos pizzas</a>.</p>
+</section>
+
+<!-- ============ PIZZAS ============ -->
+<section class="view" id="pizzas">
+  <h2>Nos pizzas</h2>
+  <p class="lead">Base tomate ou base crème. Toutes nos pizzas existent sans gluten (+ 3 €).</p>
+  <div class="cols">
+    <div class="group"><h3>Base tomate</h3>
+      <div class="item"><span class="n">Margherita <span class="tag">Végé</span></span><span class="pr">11 €</span><span class="d">Tomate, fior di latte, basilic</span></div>
+      <div class="item"><span class="n">Royale</span><span class="pr">14 €</span><span class="d">Jambon blanc, champignons, mozzarella</span></div>
+      <div class="item"><span class="n">Genova</span><span class="pr">15 €</span><span class="d">Pesto, tomates, mozzarella</span></div>
+      <div class="item"><span class="n">Diavola</span><span class="pr">14 €</span><span class="d">Salami piquant, mozzarella, origan</span></div>
+      <div class="item"><span class="n">Napoletana</span><span class="pr">13 €</span><span class="d">Anchois, câpres, olives noires</span></div>
+      <div class="item"><span class="n">Calzone</span><span class="pr">15 €</span><span class="d">Chausson jambon, ricotta, mozzarella</span></div>
+      <div class="item"><span class="n">Quattro stagioni</span><span class="pr">16 €</span><span class="d">Jambon, artichauts, champignons, olives</span></div>
+    </div>
+    <div class="group"><h3>Base crème</h3>
+      <div class="item"><span class="n">Quattro formaggi <span class="tag">Végé</span></span><span class="pr">15 €</span><span class="d">Mozzarella, gorgonzola, parmesan, taleggio</span></div>
+      <div class="item"><span class="n">Parma</span><span class="pr">17 €</span><span class="d">Jambon de Parme, roquette, copeaux de parmesan</span></div>
+      <div class="item"><span class="n">Tartufata</span><span class="pr">19 €</span><span class="d">Crème de truffe, champignons, mozzarella</span></div>
+      <div class="item"><span class="n">Salmone</span><span class="pr">17 €</span><span class="d">Saumon fumé, aneth, citron</span></div>
+    </div>
+    <div class="group"><h3>Ce mois-ci</h3>
+      <div class="item"><span class="n">Zucca <span class="tag">Végé</span></span><span class="pr">16 €</span><span class="d">Crème de potiron, sauge, noisettes, scamorza</span></div>
+      <div class="item"><span class="n">Nduja e miele</span><span class="pr">17 €</span><span class="d">Nduja de Calabre, miel, mozzarella</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOISSONS ============ -->
+<section class="view" id="boissons">
+  <h2>Boissons</h2>
+  <div class="cols">
+    <div class="group"><h3>Apéritifs</h3>
+      <div class="item"><span class="n">Spritz Aperol</span><span class="pr">8,50 €</span></div>
+      <div class="item"><span class="n">Hugo spritz</span><span class="pr">8,50 €</span></div>
+      <div class="item"><span class="n">Negroni</span><span class="pr">10 €</span></div>
+      <div class="item"><span class="n">Americano</span><span class="pr">9 €</span></div>
+      <div class="item"><span class="n">Limoncello</span><span class="pr">6 €</span></div>
+      <div class="item"><span class="n">Bière Peroni 33 cl</span><span class="pr">5,50 €</span></div>
+    </div>
+    <div class="group"><h3>Vins</h3>
+      <div class="item"><span class="n">Prosecco DOC</span><span class="pr">6,50 € · 32 €</span><span class="d">Verre 12 cl · bouteille</span></div>
+      <div class="item"><span class="n">Pinot Grigio, Vénétie</span><span class="pr">6 € · 28 €</span><span class="d">Blanc</span></div>
+      <div class="item"><span class="n">Chianti Classico</span><span class="pr">7 € · 34 €</span><span class="d">Rouge, Toscane</span></div>
+      <div class="item"><span class="n">Montepulciano d'Abruzzo</span><span class="pr">6 € · 29 €</span><span class="d">Rouge</span></div>
+      <div class="item"><span class="n">Primitivo di Manduria</span><span class="pr">8 € · 38 €</span><span class="d">Rouge, Pouilles</span></div>
+      <div class="item"><span class="n">Rosato, Sicile</span><span class="pr">6 € · 27 €</span><span class="d">Rosé</span></div>
+    </div>
+    <div class="group"><h3>Softs</h3>
+      <div class="item"><span class="n">Limonade maison</span><span class="pr">4,50 €</span></div>
+      <div class="item"><span class="n">Thé glacé maison</span><span class="pr">4,50 €</span></div>
+      <div class="item"><span class="n">Coca-Cola, Coca zéro 33 cl</span><span class="pr">4 €</span></div>
+      <div class="item"><span class="n">Jus de fruits</span><span class="pr">4,50 €</span><span class="d">Orange, pomme, abricot</span></div>
+      <div class="item"><span class="n">San Pellegrino, Acqua Panna</span><span class="pr">4 € · 6 €</span><span class="d">50 cl · 1 l</span></div>
+      <div class="item"><span class="n">Espresso, cappuccino</span><span class="pr">2,20 € · 3,80 €</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Le Rimini · 429 rue des Wetz, 59500 Douai · <a href="tel:+33327881108">03 27 88 11 08</a> · Réservation conseillée</footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tabs button');
+  function show(id){
+    document.querySelectorAll('section.view').forEach(function(s){s.classList.toggle('on',s.id===id);});
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.view===id?'true':'false');});
+    window.scrollTo({top:0});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.view);});});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();show(b.dataset.go);});});
+})();
+</script>
+
+
+</body></html>
